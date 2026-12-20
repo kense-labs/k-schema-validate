@@ -1,6 +1,6 @@
 package {
     name = "schema_validate"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0383 K 字段约束生成 (数据格式与安全 / 契约与生成)"
