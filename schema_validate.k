@@ -157,3 +157,17 @@ fn validate(plan: const u8[:], data: const u8[:], path: u8[>..]&) -> i64 {
     if schema < 0 || value < 0 { return at(path, "#", 1); }
     return run_rule(p, schema, value, "#", path);
 }
+fn validate_compiled(plan: const u8[:], data: const u8[:], path: u8[>..]&) -> i64 {
+    path.clear();
+    var p = rule_val::Pool { .. }; let schema = decode(p, plan); let value = decode(p, data);
+    if schema < 0 || value < 0 { return at(path, "#", 1); }
+    return run_rule(p, schema, value, "#", path);
+}
+fn is_valid(schema: const u8[:], data: const u8[:]) -> bool {
+    var path = str("");
+    return validate(schema, data, path) == 0;
+}
+fn is_valid_schema(schema: const u8[:]) -> bool {
+    var out = str(""); var path = str("");
+    return emit_validator(schema, out, path) == 0;
+}

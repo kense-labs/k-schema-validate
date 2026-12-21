@@ -29,6 +29,11 @@ fn main() {
     var add_out = str("");
     assert(schema_validate::emit_validator("{\"type\":\"object\",\"additionalProperties\":{\"type\":\"string\"}}", add_out, path) == 0);
     assert(schema_validate::validate(add_out, "{\"k\":\"😀\"}", path) == 0);
+    assert(schema_validate::validate_compiled(add_out, "{\"k\":\"ok\"}", path) == 0);
+    assert(schema_validate::is_valid(add_out, "{\"k\":\"ok\"}"));
+    assert(!schema_validate::is_valid(add_out, "{\"k\":1}"));
+    assert(schema_validate::is_valid_schema(schema));
+    assert(!schema_validate::is_valid_schema("{\"type\":\"unknown\"}"));
     print("E2E OK");
 }
 fn exercise_val_branches() {

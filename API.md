@@ -1,15 +1,12 @@
-# 字段约束生成接口草案
+# API Reference (`schema_validate`)
 
-建议导入名为 `schema_validate`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `schema_validate`
 
-```text
-emit_validator(input, options) -> Result
-validate_diagnostic(error) -> Diagnostic
-```
+## Functions
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 契约定义及目标配置，首个夹具使用「为字段约束生成构造最小有效契约定义及目标配置，调用 emit_validator。对照组覆盖嵌套引用和可选字段」 |
-| 成功 | 返回类型模型或生成文件，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。未解析引用需报告来源 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `validate_diagnostic(code: i64) -> const u8[:]` — Maps a numeric validation error code to its diagnostic message.
+- `emit_validator(schema: const u8[:], out: u8[>..]&, path: u8[>..]&) -> i64` — Resolves local `$ref` pointers and emits a normalized validator plan JSON into `out` (`0` on success).
+- `validate(plan: const u8[:], data: const u8[:], path: u8[>..]&) -> i64` — Normalizes `plan` and validates `data`, writing the failing JSON pointer to `path` (`0` on success).
+- `validate_compiled(plan: const u8[:], data: const u8[:], path: u8[>..]&) -> i64` — Validates `data` directly against an already-emitted `plan` without re-normalizing (`0` on success).
+- `is_valid(schema: const u8[:], data: const u8[:]) -> bool` — Convenience boolean check returning `true` when `data` satisfies `schema`.
+- `is_valid_schema(schema: const u8[:]) -> bool` — Returns `true` if `schema` is a valid schema definition.

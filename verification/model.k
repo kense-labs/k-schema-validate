@@ -19,4 +19,8 @@ fn main() {
             law(k, expected == 0, rc == 0, rc == expected && same && status == 0 && path[..] == (if expected == 0 { "" } else { "#/v" })); k += 1;
         }
     } } } } }
+    var p2 = str("");
+    let simple = "{\"type\":\"object\",\"properties\":{\"a\":{\"type\":\"integer\",\"minimum\":1}}}";
+    law(k, true, schema_validate::is_valid_schema(simple), !schema_validate::is_valid_schema("{\"type\":\"bogus\"}")); k += 1;
+    law(k, true, schema_validate::validate_compiled(simple, "{\"a\":2}", p2) == 0, schema_validate::is_valid(simple, "{\"a\":1}") && !schema_validate::is_valid(simple, "{\"a\":0}"));
 }
