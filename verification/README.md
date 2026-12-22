@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `f2e19e5ca5bb915c886eb4b716343401d012c8cf`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `07b5e7e88df7ec6c206922c8e0f5571f2b73ce35`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为生成可重载的 JSON 字段约束模型并执行。解析可达的本地 $defs 或 definitions 单级命名引用及嵌套引用链，拒绝循环，报告转义字段路径。支持对象、数组、可选字段、nullable、额外属性、字符串枚举和长度、整数区间等。限制每份输入和输出 1 MiB，展开深度 30。不实现远程引用、组合语义、完整 JSON Schema、正则或任意精度数字。未检查不可达定义。
-- [独立判据及枚举](model.k) 生成 648 个观察值，期望为真的有 216 个，为假的有 432 个。
+- [独立判据及枚举](model.k) 生成 650 个观察值，期望为真的有 218 个，为假的有 432 个。
 - 输入边界为三种下界与三种区间宽度、必填、可空、本地引用、九种数据组合。核对状态、错误路径、重复生成字节和引用展开。另测文件重载、多级引用、循环、缺失、数组、枚举、Unicode、错误时保留已有模型。未穷尽所有文档结构与资源耗尽。
-- 契约文件 SHA-256 为 `b6197ba4c43524edcc3eda48476f4d95829a0de94de01a23bd9a03622e63c758`。
+- 契约文件 SHA-256 为 `14263b4b0c188b4a74a2c51cfef4e4780b19a085f17a1ea1713e6373c9bc0cb4`。
 
 ## 结果
 
 ```text
-states: 1295 generated, 648 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=647 Evaluate=647
+states: 1299 generated, 650 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=649 Evaluate=649
 VERDICT: PASS
-states: 1297 generated, 649 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=648 Evaluate=648
+states: 1301 generated, 651 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=650 Evaluate=650
 VERDICT: PASS
 ```
 
